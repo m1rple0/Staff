@@ -75,8 +75,7 @@ public class StaffForm : Form
             if (selectedId != 0 && MessageBox.Show("Удалить запись?", "Кадры",
                 MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                store.Delete(selectedId);
-                RefreshTables();
+                personnel.Delete(selectedId);
             }
         };
         people.CellClick += (s, e) =>
@@ -94,6 +93,15 @@ public class StaffForm : Form
                 department.DataSource = store.Departments().Where(d => d.DivisionId == current.Id).ToList();
         };
         department.SelectedIndexChanged += (s, e) => RefreshTables();
+        var sort = new CheckBox { Text = "По убыванию фонда" };
+        Place(sort, 620, 410, 280);
+        sort.CheckedChanged += (s, e) =>
+        {
+            personnel.Order = sort.Checked ? new ByTotal() : new ByCode();
+            if (division.SelectedItem is Division current)
+                report.DataSource = personnel.Report(current.Id);
+        };
+        personnel.Changed += RefreshTables;
         division.DataSource = store.Divisions();
     }
 
@@ -112,7 +120,6 @@ public class StaffForm : Form
         try
         {
             personnel.Save(new Employee(selectedId, current.Id, nameBox.Text, job.Text, (int)salary.Value));
-            RefreshTables();
         }
         catch (ArgumentException error)
         {
@@ -135,3 +142,5 @@ public class StaffForm : Form
         ClearCard();
     }
 }
+
+

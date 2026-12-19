@@ -17,6 +17,14 @@ public interface IStaffStore
 public class Personnel
 {
     private readonly IStaffStore store;
+    public event Action Changed;
+    public IReportOrder Order { get; set; } = new ByCode();
+
+    public void Delete(long id)
+    {
+        store.Delete(id);
+        Changed?.Invoke();
+    }
 
     public Personnel(IStaffStore store)
     {
@@ -30,6 +38,7 @@ public class Personnel
         if (person.Salary <= 0)
             throw new ArgumentException("Оклад должен быть положительным.");
         store.Save(person with { Name = person.Name.Trim(), Job = person.Job.Trim() });
+        Changed?.Invoke();
     }
 
     public List<Summary> Report(long divisionId)
@@ -46,6 +55,7 @@ public class Personnel
             decimal mean = group.Count == 0 ? 0 : (decimal)total / group.Count;
             result.Add(new Summary(department.Name, group.Count, total, Math.Round(mean, 2)));
         }
-        return result;
+        return Order.Sort(result).ToList();
     }
 }
+
