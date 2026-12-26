@@ -5,7 +5,7 @@ using Staff;
 public class FormTests
 {
     [Test]
-    public void OpenStaffForm()
+    public void OpenStaffForm() //проверяет открытие окна, наличие двух таблиц и их первоначальное заполнение
     {
         using var db = new StaffStore(":memory:");
         using var staff = new StaffForm(db);

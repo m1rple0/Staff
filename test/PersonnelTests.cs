@@ -4,7 +4,7 @@ using Staff;
 public class PersonnelTests
 {
     [Test]
-    public void DepartmentTotals()
+    public void DepartmentTotals() //проверяет количество сотрудников, сумму и средний оклад по отделам
     {
         using var db = new StaffStore(":memory:");
         var service = new Personnel(db);
@@ -17,7 +17,7 @@ public class PersonnelTests
     }
 
     [Test]
-    public void ChangesSurviveRestart()
+    public void ChangesSurviveRestart() //проверяет сохранение данных после повторного открытия базы, редактирование и удаление сотрудника
     {
         string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".db");
         try
@@ -38,7 +38,7 @@ public class PersonnelTests
     [TestCase("", 100)]
     [TestCase("Иван", 0)]
     [TestCase("Иван", -1)]
-    public void InvalidCard(string name, int salary)
+    public void InvalidCard(string name, int salary) //проверяет, что нельзя сохранить сотрудника с пустым именем, нулевым или отрицательным окладом
     {
         using var db = new StaffStore(":memory:");
         var service = new Personnel(db);
@@ -47,7 +47,7 @@ public class PersonnelTests
     }
 
     [Test]
-    public void NotificationAndOrder()
+    public void NotificationAndOrder() //проверяет сортировку отделов по сумме окладов и вызов событий при добавлении и удалении сотрудника
     {
         using var db = new StaffStore(":memory:");
         var service = new Personnel(db);
